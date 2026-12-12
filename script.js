@@ -242,4 +242,46 @@ function createSparkles() {
 
 createSparkles();
 loadSharedWish();
-    
+let deferredPrompt;
+const installBtn = document.getElementById("installBtn");
+
+const isIOS = /iphone|ipad|ipod/i.test(
+  navigator.userAgent
+);
+
+const isStandalone =
+  window.matchMedia("(display-mode: standalone)").matches ||
+  navigator.standalone === true;
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js");
+  });
+}
+
+if (!isStandalone && isIOS) {
+  installBtn.hidden = false;
+}
+
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredPrompt = event;
+  installBtn.hidden = false;
+});
+
+installBtn.addEventListener("click", async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.hidden = true;
+  } else if (isIOS) {
+    alert("Safari में Share दबाएं और Add to Home Screen चुनें।");
+  } else {
+    alert("Browser menu में Install App या Add to Home Screen चुनें।");
+  }
+});
+
+window.addEventListener("appinstalled", () => {
+  installBtn.hidden = true;
+});    
