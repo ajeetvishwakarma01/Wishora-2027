@@ -308,3 +308,32 @@ footer {
   padding: 10px 16px;
   border-radius: 30px;
 }
+.countdown-box {
+  background: #17130c;
+  border: 1px solid #c99d43;
+  border-radius: 15px;
+  padding: 20px 10px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.countdown-box p {
+  color: #e8c778;
+  letter-spacing: 2px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+#countdown {
+  color: #ffdc83;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+#surpriseBtn {
+  width: 100%;
+  margin: 15px 0;
+  color: #f3d58e;
+  border: 1px solid #b18b45;
+  background: #252015;
+}
