@@ -285,3 +285,114 @@ installBtn.addEventListener("click", async () => {
 window.addEventListener("appinstalled", () => {
   installBtn.hidden = true;
 });    
+const wishes2027 = [
+  "May your 2027 be filled with happiness and success.",
+  "May all your dreams come true this year.",
+  "Wishing you endless smiles and beautiful memories.",
+  "May your life shine brighter than ever in 2027.",
+  "A new year, a new beginning, a new hope.",
+  "May success follow you wherever you go.",
+  "Wishing you peace, love and happiness.",
+  "May every day bring a new reason to smile.",
+  "Keep shining and keep achieving your dreams.",
+  "May this year be your best year ever.",
+  "Wishing you lots of laughter and joy.",
+  "May friendship grow stronger this year.",
+  "May your hard work bring wonderful results.",
+  "May your heart always stay happy.",
+  "Wishing you new opportunities and adventures.",
+  "May your family enjoy peace and happiness.",
+  "Let 2027 bring magic into your life.",
+  "May your goals become achievements.",
+  "Stay positive and make beautiful memories.",
+  "May every moment be special.",
+  "Wishing you a golden year ahead.",
+  "May happiness find you every day.",
+  "Dream big and make 2027 amazing.",
+  "May your journey be full of success.",
+  "Sending you warm wishes for 2027.",
+  "May your smile never fade.",
+  "May this year bring wonderful surprises.",
+  "Wishing you strength and confidence.",
+  "May every sunrise bring fresh hope.",
+  "Cheers to new memories and friendship.",
+  "May your future be bright and beautiful.",
+  "Wishing you endless positive energy.",
+  "May 2027 open new doors for you.",
+  "Keep believing in yourself.",
+  "May your days be filled with laughter.",
+  "Wishing you unforgettable moments.",
+  "May your life be full of blessings.",
+  "Make every second of 2027 count.",
+  "May your dreams take flight.",
+  "Wishing you a wonderful year ahead.",
+  "May you achieve everything you work for.",
+  "A fresh year with fresh possibilities.",
+  "May love and kindness surround you.",
+  "Stay happy, healthy and successful.",
+  "May this year surprise you beautifully.",
+  "Wishing you courage for every challenge.",
+  "May your friendships last forever.",
+  "Let your happiness sparkle like gold.",
+  "May 2027 be full of great memories.",
+  "Happy New Year! Keep shining always.",
+  "Sending you lots of love and good wishes."
+];
+
+// Add all wishes to dropdown
+const wishDropdown = document.getElementById("wishMessage");
+
+wishDropdown.innerHTML = "";
+
+wishes2027.forEach((wish, index) => {
+  const option = document.createElement("option");
+  option.value = wish;
+  option.textContent = `Wish ${index + 1} - ${wish}`;
+  wishDropdown.appendChild(option);
+});
+
+// Surprise wish
+document.getElementById("surpriseBtn")
+  .addEventListener("click", () => {
+    const randomIndex = Math.floor(
+      Math.random() * wishes2027.length
+    );
+
+    wishDropdown.selectedIndex = randomIndex;
+
+    wishDropdown.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+  });
+
+// New Year Countdown
+function updateCountdown() {
+  const target = new Date("2027-01-01T00:00:00").getTime();
+  const now = Date.now();
+  const difference = target - now;
+
+  const display = document.getElementById("countdown");
+
+  if (difference <= 0) {
+    display.textContent = "🎉 HAPPY NEW YEAR 2027!";
+    return;
+  }
+
+  const days = Math.floor(difference / 86400000);
+  const hours = Math.floor(
+    (difference % 86400000) / 3600000
+  );
+  const minutes = Math.floor(
+    (difference % 3600000) / 60000
+  );
+  const seconds = Math.floor(
+    (difference % 60000) / 1000
+  );
+
+  display.textContent =
+    `${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
