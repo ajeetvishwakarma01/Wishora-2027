@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Wishora 2027 | New Year Wishes</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="sparkles" id="sparkles"></div>
+
+  <header class="navbar">
+    <a class="logo" href="#">✦ WISHORA <span>2027</span></a>
+    <span class="edition">GOLD EDITION</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">✧ A NEW BEGINNING ✧</p>
+      <h1>HAPPY NEW YEAR</h1>
+      <div class="year">2027</div>
+      <p class="subtitle">
+        Make memories, spread happiness and share love.
+      </p>
+
+      <div class="gold-line"></div>
+
+      <section class="wish-box">
+        <h2>Create Your Special Wish</h2>
+        <p class="description">
+          Make a beautiful New Year greeting for your friends.
+        </p>
+
+        <label for="friendName">Friend's Name</label>
+        <input
+          type="text"
+          id="friendName"
+          placeholder="Enter your friend's name"
+          maxlength="40"
+        >
+
+        <label for="wishMessage">Choose Your Wish</label>
+        <select id="wishMessage">
+          <option value="May your 2027 be filled with happiness, success and beautiful memories.">Golden Wishes</option>
+          <option value="May all your dreams come true and your life shine brighter in 2027.">Dreams & Success</option>
+          <option value="Wishing you a year full of friendship, laughter and unforgettable moments.">Friendship Special</option>
+          <option value="May every new day bring you hope, peace and endless happiness.">Happiness Special</option>
+          <option value="May 2027 open the doors to new opportunities and amazing adventures.">New Beginnings</option>
+        </select>
+
+        <label for="senderName">Your Name</label>
+        <input
+          type="text"
+          id="senderName"
+          placeholder="Enter your name"
+          maxlength="40"
+        >
+
+        <button class="primary-btn" id="createBtn">
+          ✨ Create My Wish
+        </button>
+      </section>
+
+      <section class="result-card" id="resultCard" hidden>
+        <div class="card-stars">✦ ✧ ✦</div>
+        <p class="card-small">A SPECIAL GREETING FOR</p>
+        <h2 id="outputName">Friend</h2>
+        <h3>HAPPY NEW YEAR</h3>
+        <div class="card-year">2027</div>
+        <p id="outputMessage"></p>
+        <div class="card-footer">
+          With best wishes ❤️<br>
+          <span id="outputSender"></span>
+        </div>
+      </section>
+
+      <div class="actions" id="shareActions" hidden>
+        <button class="share-btn" id="whatsappBtn">
+          Share on WhatsApp
+        </button>
+        <button class="secondary-btn" id="copyBtn">
+          Copy Wish Link
+        </button>
+        <button class="secondary-btn" id="downloadBtn">
+          Download Greeting Card
+        </button>
+      </div>
+
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with ❤️ for your special friends</p>
+    <p>© 2026 Wishora 2027</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+  </html>
+                            
