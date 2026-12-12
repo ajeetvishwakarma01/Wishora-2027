@@ -396,3 +396,146 @@ function updateCountdown() {
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+/* PHOTO UPLOAD */
+const photoUpload = document.getElementById("photoUpload");
+const photoPreview = document.getElementById("photoPreview");
+const uploadedPhoto = document.getElementById("uploadedPhoto");
+
+let uploadedPhotoURL = null;
+
+photoUpload.addEventListener("change", () => {
+  const file = photoUpload.files[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    alert("Please select an image.");
+    photoUpload.value = "";
+    return;
+  }
+
+  if (uploadedPhotoURL) {
+    URL.revokeObjectURL(uploadedPhotoURL);
+  }
+
+  uploadedPhotoURL = URL.createObjectURL(file);
+  uploadedPhoto.src = uploadedPhotoURL;
+  photoPreview.hidden = false;
+});
+
+/* FIREWORKS */
+const fireworksCanvas = document.createElement("canvas");
+fireworksCanvas.id = "fireworksCanvas";
+document.body.appendChild(fireworksCanvas);
+
+const fireCtx = fireworksCanvas.getContext("2d");
+let particles = [];
+
+function resizeFireworks() {
+  fireworksCanvas.width = window.innerWidth;
+  fireworksCanvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeFireworks);
+resizeFireworks();
+
+function launchFirework(x, y) {
+  for (let i = 0; i < 45; i++) {
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 1 + Math.random() * 5;
+
+    particles.push({
+      x,
+      y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 60,
+      size: 2 + Math.random() * 3
+    });
+  }
+}
+
+function animateFireworks() {
+  fireCtx.clearRect(
+    0, 0,
+    fireworksCanvas.width,
+    fireworksCanvas.height
+  );
+
+  particles = particles.filter(p => p.life > 0);
+
+  particles.forEach(p => {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.025;
+    p.life--;
+
+    fireCtx.fillStyle = "#eac46c";
+    fireCtx.globalAlpha = p.life / 60;
+
+    fireCtx.beginPath();
+    fireCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    fireCtx.fill();
+  });
+
+  fireCtx.globalAlpha = 1;
+  requestAnimationFrame(animateFireworks);
+}
+
+animateFireworks();
+
+createBtn.addEventListener("click", () => {
+  if (currentWish) {
+    launchFirework(
+      window.innerWidth / 2,
+      window.innerHeight / 3
+    );
+  }
+});
+
+/* INSTALL APP */
+let deferredPrompt = null;
+const installBtn = document.getElementById("installBtn");
+
+const isIOS = /iphone|ipad|ipod/i.test(
+  navigator.userAgent
+);
+
+const isInstalled =
+  window.matchMedia("(display-mode: standalone)").matches ||
+  navigator.standalone === true;
+
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => console.error("SW Error:", error));
+  });
+}
+
+if (!isInstalled && isIOS) {
+  installBtn.hidden = false;
+}
+
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredPrompt = event;
+  installBtn.hidden = false;
+});
+
+installBtn.addEventListener("click", async () => {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    installBtn.hidden = true;
+  } else if (isIOS) {
+    alert("Safari Share menu > Add to Home Screen चुनें।");
+  } else {
+    alert("अपने browser menu में Install App या Add to Home Screen देखें।");
+  }
+});
+
+window.addEventListener("appinstalled", () => {
+  installBtn.hidden = true;
+});
+                
