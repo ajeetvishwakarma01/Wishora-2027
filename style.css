@@ -337,3 +337,80 @@ footer {
   border: 1px solid #b18b45;
   background: #252015;
 }
+/* Install Button */
+.install-btn {
+  background: linear-gradient(135deg, #ffe5a0, #c79532);
+  color: #17120a;
+  padding: 10px 16px;
+  border-radius: 30px;
+  font-weight: bold;
+}
+
+/* Photo Upload */
+.photo-preview {
+  margin: 15px auto;
+  text-align: center;
+}
+
+.photo-preview img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 15px;
+  border: 2px solid #d9b45e;
+}
+
+/* Fireworks Canvas */
+#fireworksCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Countdown */
+.countdown-box {
+  background: #17130c;
+  border: 1px solid #c99d43;
+  border-radius: 15px;
+  padding: 20px 10px;
+  margin: 20px 0;
+  text-align: center;
+}
+
+.countdown-box p {
+  color: #e8c778;
+  letter-spacing: 2px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+#countdown {
+  color: #ffdc83;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+/* Surprise Button */
+#surpriseBtn {
+  width: 100%;
+  margin: 15px 0;
+  color: #f3d58e;
+  border: 1px solid #b18b45;
+  background: #252015;
+}
+
+/* Better Mobile Layout */
+@media(max-width: 500px) {
+  .install-btn {
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .photo-preview img {
+    width: 125px;
+    height: 125px;
+  }
+  }
